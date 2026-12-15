@@ -35,13 +35,6 @@ const statusText = document.getElementById('statusText');
 let tokenClient = null;
 let pendingAction = null;
 
-/*
-function setStatus(message) {
-    statusText.textContent = message;
-    statusText.hidden = !message;
-}
-*/
-
 function setBusy(isBusy) {
     firstLoadButton.disabled = isBusy;
     loadButton.disabled = isBusy;
@@ -56,7 +49,7 @@ function initClient() {
         scope: SCOPE,
         callback: async (res) => {
             if (res.error || !res.access_token) {
-                // setStatus(`Auth failed: ${res.error || 'No access token'}`);
+                console.log(`Auth failed: ${res.error || 'No access token'}`);
                 setBusy(false);
                 return;
             }
@@ -68,7 +61,7 @@ function initClient() {
                 try {
                     await action(res.access_token);
                 } catch (err) {
-                    // setStatus(err instanceof Error ? err.message : 'Drive operation failed');
+                    console.log(err instanceof Error ? err.message : 'Drive operation failed');
                 } finally {
                     setBusy(false);
                 }
@@ -80,12 +73,12 @@ function initClient() {
 function runWithDriveToken(action) {
     initClient();
     if (!tokenClient) {
-        // setStatus('Google sign-in script not ready yet.');
+        console.log('Google sign-in script not ready yet.');
         return;
     }
 
-    setBusy(true);
-    // setStatus('Waiting for Google Drive permission...');
+    setBusy(true)
+    console.log('Waiting for Google Drive permission...');
     pendingAction = action;
     tokenClient.requestAccessToken({ prompt: '' });
 }
@@ -104,7 +97,7 @@ async function findBackupFileId(token) {
 
 function handleBackup() {
     runWithDriveToken(async (token) => {
-        // setStatus('Saving backup to Google Drive...');
+        console.log('Saving backup to Google Drive...');
         const payload = JSON.stringify(
             plannerData,
             null,
@@ -154,17 +147,16 @@ function handleBackup() {
             );
             if (!res.ok) throw new Error('Failed to create backup file');
         }
-
-        // setStatus('Backup saved to Google Drive.');
+        console.log('Backup saved to Google Drive.');
     });
 }
 
 function handleRestore() {
     runWithDriveToken(async (token) => {
-        // setStatus('Looking for backup in Google Drive...');
+        console.log('Looking for backup in Google Drive...');
         const fileId = await findBackupFileId(token);
         if (!fileId) {
-            // setStatus('No backup file found in Google Drive.');
+            console.log('No backup file found in Google Drive.');
             return;
         }
 
