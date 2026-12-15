@@ -36,8 +36,9 @@
 
 
             <p class="welcome-text">
-                Work with your rhythm, not against it. Discover a schedule that fits your natural energy and helps you make the most of your day. <br>
+                Work with your rhythm, not against it. Plan your day in a way that works best for you. <br>
                 <br>Is this your first time using <b>DaySee</b>?
+                <br>If not, log into your Google account.
             </p>
 
             <div class="welcome-buttons">
@@ -51,7 +52,7 @@
                 <button
                     id="firstLoadButton"
                     class="first-load-button">
-                    No, I have a JSON File
+                    No, I Want to Login
                 </button>
 
 
@@ -270,6 +271,7 @@
             <br><br>
             For priority, the highest priority is <b>10</b> while the lowest is <b>1</b>.
             <br>For tedium level, the highest difficulty is <b>10</b> while the lowest is <b>1</b>.
+            <br>Only tasks with deadlines starting <b>tomorrow</b> can be scheduled.
             <br><br>Lastly, share how you are feeling so the system can tailor your schedule to your current mood.
         </p>
 
@@ -368,13 +370,13 @@
             <p id="homeDescription">
                 The calendar to the right contains all the tasks saved within the webapp.
                 <br>
-                Click "Add Task" to add new tasks, or "Save Data" to download a JSON copy of your data to your computer. Keep this JSON file if you want to "Load Data" later.
+                Click "Add Task" to add new tasks, or "Save Data" to save your data to your Google Drive. You may "Load Data" by logging in using your Google account.
             </p>
 
             <p id="homeDescriptionMobile">
                 Pull up the calendar by tapping the arrow button at the bottom middle. It contains all tasks saved within the webapp.
                 <br>
-                Tap "Add Task" to add new tasks, or "Save Data" to download a JSON copy of your data to your phone. Keep this JSON file if you want to "Load Data" later.
+                Tap "Add Task" to add new tasks, or "Save Data" to save your data to your Google Drive. You may "Load Data" by logging in using your Google account.
             </p>
 
             <div id="currentTasks">
@@ -401,19 +403,18 @@
                 <i class="fa-solid fa-floppy-disk"></i>
                 <span class="btn-text">
                     <span class="btn-label">Save Data</span>
-                    <span class="btn-caption">Download your schedule as a JSON file</span>
+                    <span class="btn-caption">Save your data to Google Drive</span>
                 </span>    
                 </button>
 
                 <button
                     id="loadButton"
-                    class="loadbutton"
-                    onclick="document.getElementById('loadFunction').click();">
+                    class="loadbutton">
                     <!-- FOR THE ICON NG LOAD (parang folder) -->
                     <i class="fa-regular fa-folder"></i>
                     <span class="btn-text">
                         <span class="btn-label">Load Data</span>
-                        <span class="btn-caption">Open a saved JSON file</span>
+                        <span class="btn-caption">Load your data from Google Drive</span>
                     </span>
                 </button>
 
@@ -507,9 +508,9 @@
 
 
     <p id="jsonDisplay" hidden></p>
-
+    <script src="https://accounts.google.com/gsi/client" async></script>
+    <script src="drive.js"></script>
     <script src="home.js"></script>
-    <script src="saveloadfeat.js"></script>
     <script src="sentiment.js"></script>
     <script src="ga.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.30.1/moment.min.js" integrity="sha512-QoJS4DOhdmG8kbbHkxmB/rtPdN62cGWXAdAFWWJPvUFF1/zxcPSdAnn4HhYZSIlVoLVEJ0LesfNlusgm2bPfnA==" crossorigin="anonymous"></script>
