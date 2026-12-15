@@ -23,7 +23,7 @@ function initializePlannerData(name, chronotype, sleepBegin, sleepEnd, workBegin
 }
 
 const CLIENT_ID = '438047765013-5icu72bkgeucjrqk524s9s5k8mh836mr.apps.googleusercontent.com';
-const FILE_NAME = 'chronotype_data.json';
+const FILE_NAME = 'DaySee_Data.json';
 const SCOPE = 'https://www.googleapis.com/auth/drive.file';
 
 // change to appropriate buttons
